@@ -1,0 +1,15 @@
+[project]
+name = "nvidia-rtx-nodes-comfyui-offline"
+description = "Offline-ready, memory-guarded repackaging of Nvidia_RTX_Nodes_ComfyUI with zero startup pip/network side effects and preflight RAM/VRAM OOM guards."
+version = "0.2.2"
+license = { file = "LICENSE" }
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/allenflux/nvidia-rtx-nodes-comfyui-offline"
+Upstream = "https://github.com/Comfy-Org/ComfyUI_Nvidia_VFX_Nodes.git"
+
+[tool.comfy]
+PublisherId = "thirdparty"
+DisplayName = "Nvidia_RTX_Nodes_ComfyUI (Offline)"
+Icon = ""
