@@ -1,42 +1,77 @@
-<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="NVIDIA RTX Nodes · 放大视频画面、插入中间帧或转换动态范围"></h1>
+# NVIDIA RTX Nodes
 
-<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a>　<a href="https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/122-rtx-hdr.json"><img src="docs-cn/art/example.svg" alt="示例工作流" width="144"></a></p>
+简体中文 · [English](README.en.md)
 
-利用 NVIDIA RTX 视频处理能力完成超分辨率、补帧或 HDR 转换。三个处理环节可独立接入，分别用于提升空间分辨率、运动流畅度和亮度表现。
+## 简介
 
-## 使用示例
+利用 NVIDIA RTX 视频处理能力完成超分辨率、补帧或 HDR 转换。
 
-![载入原视频帧 → 选择超分倍率 → 调整画质和强度 → 检查放大后的纹理](docs-cn/art/workflow.svg)
+**主要功能**
+
+- 调节 RTX 视频超分的质量档位和增强强度
+- 视频插帧时可检测镜头切换
+- 可分别调节 HDR 亮度和饱和度
+
+<a name="catalog"></a>
+
+[查看全部 3 个节点及接线图](#ports)
+
+## 示例
+
+<details>
+<summary>放大视频并检查纹理细节</summary>
+
+把视频超分辨率、补帧和高动态范围转换分别接入需要的处理阶段。调整超分强度时，可截取含细小纹理的画面，比较放大前后的边缘与细节。
+
+相关节点　[RTX Video Super Resolution](#node-2)
+
+![放大视频并检查纹理细节](docs-cn/art/workflow.svg)
+
+![RTX Video Super Resolution 接线图](docs-cn/art/node-002.svg)
+
+</details>
+
+<details>
+<summary>生成 HDR 预览</summary>
+
+将纯色图转换为 HDR，启用去色带功能并将 `luminance` 设为 `650`。
+
+示例节点　[RTX Video HDR](#node-1)
+
+![生成 HDR 预览](docs-cn/art/node-001.svg)
+
+</details>
+
+## ComfyUI 工作流
+
+[生成 HDR 预览 · API JSON](https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/122-rtx-hdr.json)
+
+预览图尺寸应为 `640 × 360` 像素。
+
+运行 RTX 效果需要兼容的 NVIDIA 显卡、驱动和 NVIDIA Video Effects SDK 运行库。
 
 <a name="install"></a>
 
-## 安装与定位
+## 安装
 
-接口参考版本 **0.2.7**　·　**3** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
-
-配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+先安装 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 和 `comfy-cli`，将 CLI 指向提供此版本的 Registry。
 
 ```bash
 comfy node install nvidia-rtx-nodes-comfyui-offline@0.2.7 --mode local --no-deps --exit-on-fail
 ```
 
-重启 ComfyUI 后，在画布上双击并搜索 **RTX Video HDR**。导入 API 工作流时，用下表中的 `class_type` 核对节点标识。
+`--no-deps` 会跳过依赖安装，运行时使用镜像和包中已有的依赖。重启 ComfyUI 后，双击画布搜索 `RTX Video Super Resolution`。
 
-<a name="catalog"></a>
+参考环境为 Linux x86_64、Python 3.12 和 ComfyUI 0.48.1。
 
-## 节点索引
+<a name="ports"></a>
 
-点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
-
-| 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
-|:---|:---|---:|:---|
-| [RTX Video HDR](#node-1) | `RTXTrueHDR` | 7 / 0 | `IMAGE` |
-| [RTX Video Super Resolution](#node-2) | `RTXVideoSuperResolution` | 5 / 0 | `IMAGE` |
-| [RTX Video Frame Generation](#node-3) | `RTXVideoFrameGeneration` | 6 / 0 | `IMAGE` |
+## 参数与接线图
 
 <a name="node-1"></a>
 
-### RTX Video HDR
+<details>
+<summary>RTX Video HDR</summary>
 
 工作流标识 `RTXTrueHDR`　·　菜单 `image/enhancement`
 
@@ -53,9 +88,12 @@ comfy node install nvidia-rtx-nodes-comfyui-offline@0.2.7 --mode local --no-deps
 | 必填 | `output_colorspace` | `COMBO` | 下拉选项 |
 | 输出 1 | `hdr_images` | `IMAGE` | 图像批次 |
 
+</details>
+
 <a name="node-2"></a>
 
-### RTX Video Super Resolution
+<details>
+<summary>RTX Video Super Resolution</summary>
 
 工作流标识 `RTXVideoSuperResolution`　·　菜单 `image/upscaling`
 
@@ -70,9 +108,12 @@ comfy node install nvidia-rtx-nodes-comfyui-offline@0.2.7 --mode local --no-deps
 | 必填 | `image_encoding` | `COMBO` | 下拉选项 |
 | 输出 1 | `upscaled_images` | `IMAGE` | 图像批次 |
 
+</details>
+
 <a name="node-3"></a>
 
-### RTX Video Frame Generation
+<details>
+<summary>RTX Video Frame Generation</summary>
 
 工作流标识 `RTXVideoFrameGeneration`　·　菜单 `video`
 
@@ -88,13 +129,13 @@ comfy node install nvidia-rtx-nodes-comfyui-offline@0.2.7 --mode local --no-deps
 | 必填 | `image_encoding` | `COMBO` | 下拉选项 |
 | 输出 1 | `interpolated_images` | `IMAGE` | 图像批次 |
 
-## 参考资料
+</details>
 
-[打包说明](PACKAGING.md)　 / 　[许可协议](LICENSE)　 / 　[原版说明](#original)
+---
+
+[打包说明](PACKAGING.md) · [许可协议](LICENSE)
 
 <a name="original"></a>
-
-## 原版说明
 
 <details>
 <summary>展开查看原有文档、来源与版本说明</summary>
